@@ -1,0 +1,68 @@
+{% extends "network/layout.html" %}
+
+{% block links%}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+{% endblock %}
+
+{% block body %}
+
+
+
+<div class="container d-flex flex-column border">
+    <div class="d-flex justify-content-center align-items-center flex-column">
+        <div class="m-2 p-2">
+            <h2> Username: {{username}} </h2>
+        </div>
+        <div class="m-2 p-2">
+            <h2>Followers:<span id="followers_count">{{followers_count}} </span></h2>
+        </div>
+        <div class="m-2 p-2">
+            <h2>Following:{{following_count}} </h2>
+        </div>
+    </div>
+
+
+    {% if user.is_authenticated and follow %}
+    {% if not following %}
+    <button class="btn btn-primary p-2 m-2" id="follow_button">Follow</button>
+    {% else %}
+    <button class="btn btn-secondary p-2 m-2" id="follow_button">Unfollow</button>
+    {% endif %}
+    {% endif %}
+
+</div>
+
+{% if user.is_authenticated %}
+<div class="container p-2 border mt-4">
+
+    <form id="post_form">
+        <div class="mb-3">
+            <h2>New Post</h2>
+            <textarea id="post_form_content" name="content" class="form-control"
+                placeholder="Enter post content here"></textarea>
+        </div>
+        <button id="Post" type="button" class="btn btn-primary">Post</button>
+    </form>
+
+    <div id="post_success" class="alert" role="alert" style="display: none;"></div>
+</div>
+{% endif %}
+<div id="app" class="container d-flex flex-column">
+
+</div>
+
+<div class=" prev_next d-flex  align-items-center justify-content-center">
+    <button id="previous" class="btn-primary m-2">&#8249;</button>
+    <button id="next" class="m-2 btn-primary">&#8250;</button>
+</div>
+{% load static %}
+<script src="{% static 'network/get_posts.js' %}"></script>
+
+{% if user.is_authenticated %}
+<script src="{% static 'network/post.js' %}"></script>
+{% endif %}
+
+{% if user.is_authenticated and follow %}
+<script src="{% static 'network/follow.js' %}"></script>
+{% endif %}
+{% endblock %}

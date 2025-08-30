@@ -1,0 +1,45 @@
+.custom_alert {
+    animation-name: alert;
+    animation-duration: 2s;
+    animation-play-state: running;
+    opacity: 0;
+    display: none;
+}
+
+@keyframes alert {
+    0% {
+        display: block;
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        display: none;
+    }
+}
+
+.prev_next {
+    font-size: 24px;
+}
+
+.like_button{
+    color:black
+}
+
+.unlike_button{
+    color:red
+}
+
+.like_button:hover{
+    cursor: pointer;
+    color: red;
+}
+
+.unlike_button:hover{
+    cursor: pointer;
+    color:black
+}
